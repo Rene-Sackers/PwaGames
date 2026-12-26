@@ -12,6 +12,8 @@ export interface BoardGeometry {
 export const JOIN_MARGIN = 0.25
 /** A stroke starting this far outside cannot belong to the cell, whatever follows. */
 export const FAR_MARGIN = 0.75
+/** How far apart (fraction of a cell) a stroke outside the cell may be from the ink and still join it. */
+const TOUCH_MARGIN = 0.08
 
 function trackAt(position: number, { offsets, cell }: BoardGeometry): number {
   let track = 0
@@ -40,8 +42,22 @@ export function strokeBounds(stroke: Stroke): { left: number; top: number; right
   return bounds
 }
 
-/** Whether a finished stroke is part of the ink of `cell`, judged by its centre. */
-export function strokeBelongsTo(stroke: Stroke, cell: CellIndex, geometry: BoardGeometry): boolean {
-  const { left, top, right, bottom } = strokeBounds(stroke)
-  return withinCell((left + right) / 2, (top + bottom) / 2, cell, geometry, JOIN_MARGIN)
+/**
+ * Whether a finished stroke is part of the `ink` written for `cell`: its centre lies in the cell, or just
+ * outside while it touches that ink, so that a detached digit in the neighbour is not swallowed.
+ */
+export function strokeBelongsTo(
+  stroke: Stroke,
+  cell: CellIndex,
+  geometry: BoardGeometry,
+  ink: readonly Stroke[],
+): boolean {
+  const a = strokeBounds(stroke)
+  const x = (a.left + a.right) / 2
+  const y = (a.top + a.bottom) / 2
+  if (withinCell(x, y, cell, geometry, 0)) return true
+  if (!withinCell(x, y, cell, geometry, JOIN_MARGIN)) return false
+  const b = strokeBounds(ink.flat())
+  const gap = TOUCH_MARGIN * geometry.cell
+  return a.left <= b.right + gap && b.left <= a.right + gap && a.top <= b.bottom + gap && b.top <= a.bottom + gap
 }

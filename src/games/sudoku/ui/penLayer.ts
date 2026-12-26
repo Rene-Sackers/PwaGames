@@ -17,6 +17,8 @@ export interface PenLayerOptions {
   isSelected(cell: CellIndex): boolean
   onTap(cell: CellIndex): void
   onInk(cell: CellIndex, result: InkResult): void
+  /** True if the pointer lifting now was a palm that had been resting there. */
+  palmLifted(): boolean
 }
 
 export interface PenLayer {
@@ -102,7 +104,7 @@ export function createPenLayer(options: PenLayerOptions): PenLayer {
     const { points, color: strokeColor } = active
     active = null
     penUpAt = performance.now()
-    if (strokes.length && !strokeBelongsTo(points, inkCell, geometry)) {
+    if (strokes.length && !strokeBelongsTo(points, inkCell, geometry, strokes)) {
       const previous = strokes
       strokes = []
       erase(previous)
@@ -173,7 +175,7 @@ export function createPenLayer(options: PenLayerOptions): PenLayer {
       const { cell, x, y } = tap
       tap = null
       const point = local(event)
-      if (Math.hypot(point.x - x, point.y - y) <= TAP_SLOP * geometry.cell) options.onTap(cell)
+      if (!options.palmLifted() && Math.hypot(point.x - x, point.y - y) <= TAP_SLOP * geometry.cell) options.onTap(cell)
     }
   }
 

@@ -13,6 +13,7 @@ import type { CellIndex, Digit, SudokuState } from '../types'
 import { createBoard } from './board'
 import { createControls } from './controls'
 import { computeLayout } from './layout'
+import { createPalmGuard } from './palmGuard'
 import { createPenLayer } from './penLayer'
 import { computeView, formatTime } from './viewState'
 import type { MistakeMode, ViewOptions } from './viewState'
@@ -73,7 +74,9 @@ function mount(host: HTMLElement, context: GameContext) {
     isSelected: (cell) => cell === ui.selected,
     onTap: (cell) => select(cell === ui.selected ? null : cell),
     onInk,
+    palmLifted: () => palm.palmLifted(),
   })
+  const palm = createPalmGuard(() => pen.isPalm(), penInput)
 
   function saveUi(): void {
     store.set(UI_KEY, ui)
@@ -286,13 +289,14 @@ function mount(host: HTMLElement, context: GameContext) {
     if (event.detail === 0 && cell) command(() => select(Number(cell.dataset.cell)))
   }
 
-  let palmPress = false
-  const onPressStart = (event: PointerEvent) => {
-    palmPress = event.pointerType === 'touch' && pen.isPalm()
-  }
+  // On the document, so that the header and dialogs ignore a palm too.
+  const pointerListeners: [string, (event: PointerEvent) => void][] = [
+    ['pointerdown', (event) => palm.down(event.pointerId, event.pointerType)],
+    ['pointerup', (event) => palm.up(event.pointerId, event.pointerType)],
+    ['pointercancel', (event) => palm.cancel(event.pointerId)],
+  ]
   const onClickCapture = (event: MouseEvent) => {
-    if (palmPress && event.detail !== 0) event.stopPropagation()
-    palmPress = false
+    if (palm.blocksClick(event.detail)) event.stopPropagation()
   }
 
   function leave(): void {
@@ -336,8 +340,8 @@ function mount(host: HTMLElement, context: GameContext) {
   document.addEventListener('keydown', onKey)
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('pagehide', leave)
-  root.addEventListener('pointerdown', onPressStart, true)
-  root.addEventListener('click', onClickCapture, true)
+  for (const [type, listener] of pointerListeners) document.addEventListener(type, listener as EventListener, true)
+  document.addEventListener('click', onClickCapture, true)
   board.element.addEventListener('click', onBoardClick)
   context.setHeaderActions([{ id: 'new-game', label: 'New game', icon: NEW_GAME_ICON, onSelect: () => void chooseNewGame() }])
 
@@ -355,6 +359,8 @@ function mount(host: HTMLElement, context: GameContext) {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', leave)
+      for (const [type, listener] of pointerListeners) document.removeEventListener(type, listener as EventListener, true)
+      document.removeEventListener('click', onClickCapture, true)
       root.remove()
     },
   }

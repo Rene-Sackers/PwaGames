@@ -16,8 +16,36 @@ describe('ink assignment', () => {
   it('keeps an overshooting stroke, judged by its centre', () => {
     const x = offsets[1] + cell / 2
     const y = offsets[0] + cell / 2
-    expect(strokeBelongsTo(stroke([x - cell, y], [x + cell, y]), 1, layout)).toBe(true)
-    expect(strokeBelongsTo(stroke([x + 0.6 * cell, y], [x + 1.2 * cell, y]), 1, layout)).toBe(false)
+    expect(strokeBelongsTo(stroke([x - cell, y], [x + cell, y]), 1, layout, [])).toBe(true)
+    expect(strokeBelongsTo(stroke([x + 0.6 * cell, y], [x + 1.2 * cell, y]), 1, layout, [])).toBe(false)
+  })
+
+  // Cell 40 is in the middle; `at` takes fractions of that cell.
+  const at = (x: number, y: number): [number, number] => [offsets[4] + x * cell, offsets[4] + y * cell]
+  const belongs = (next: [number, number][], ...ink: [number, number][][]) =>
+    strokeBelongsTo(
+      stroke(...next.map(([x, y]) => at(x, y))),
+      40,
+      layout,
+      ink.map((points) => stroke(...points.map(([x, y]) => at(x, y)))),
+    )
+
+  it('leaves a detached stroke just inside a neighbour to that neighbour', () => {
+    const seven: [number, number][] = [[0.3, 0.2], [0.7, 0.2], [0.4, 0.8]]
+    for (const near of [0.1, 0.15, 0.2]) {
+      expect(belongs([[1 + near, 0.2], [1 + near, 0.8]], seven)).toBe(false)
+      expect(belongs([[-near, 0.2], [-near, 0.8]], seven)).toBe(false)
+      expect(belongs([[0.5, 1 + near], [0.5, 1 + near + 0.05]], seven)).toBe(false)
+      expect(belongs([[0.5, -near - 0.05], [0.5, -near]], seven)).toBe(false)
+    }
+  })
+
+  it('joins a stroke of a digit written across an edge', () => {
+    // Right: the stem of a 4. Left: the upright of a 5 after its bowl. Top: its bar. Bottom: a crossbar.
+    expect(belongs([[1.1, 0.2], [1.1, 0.9]], [[0.9, 0.2], [0.6, 0.6], [1.2, 0.6]])).toBe(true)
+    expect(belongs([[-0.1, 0.1], [-0.1, 0.5]], [[-0.1, 0.5], [0.4, 0.6], [-0.2, 0.9]])).toBe(true)
+    expect(belongs([[0.3, -0.1], [0.7, -0.1]], [[0.3, -0.1], [0.3, 0.4], [0.6, 0.7]])).toBe(true)
+    expect(belongs([[0.3, 1.1], [0.7, 1.1]], [[0.7, 0.6], [0.45, 1.3]])).toBe(true)
   })
 })
 
