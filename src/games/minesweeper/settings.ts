@@ -7,7 +7,7 @@ export const MINESWEEPER_SETTINGS: readonly SettingGroup[] = [
       { type: 'toggle', key: 'longPress', label: 'Long press', description: 'Hold a cell to do the opposite of the Open/Flag button. Once you use a pen, only the pen can do this', default: true },
       { type: 'toggle', key: 'penStroke', label: 'Pen stroke flags', description: 'Draw a short line through a cell to place or remove a flag', default: true },
       { type: 'toggle', key: 'openAround', label: 'Open around numbers', description: 'Tap a number with all its flags placed to open the other cells around it', default: true },
-      { type: 'toggle', key: 'haptics', label: 'Vibration', description: 'Feel opening, flags, mines and winning. Not available on iPhone, iPad and devices that cannot vibrate', default: true },
+      { type: 'toggle', key: 'haptics', label: 'Vibration', description: 'Feel opening, flags, mines and winning. Android only, and not while the phone is on silent', default: true },
     ],
   },
   {
