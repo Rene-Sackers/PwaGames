@@ -28,7 +28,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -557,4 +557,35 @@ fieldset.row legend ~ * {
 .dialog__description {
   font-size: 0.875rem;
   font-weight: 400;
+}
+
+/* Phones on their side: two columns, so a dialog fits without scrolling. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+
+  .dialog {
+    max-width: 42rem;
+    padding: 0.75rem;
+  }
+
+  .dialog__message {
+    margin-top: 0.25rem;
+  }
+
+  .dialog__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .dialog__option {
+    padding: 0.25rem 0.5rem;
+    line-height: 1.25;
+  }
+
+  .dialog__options > .btn--ghost {
+    grid-column: 1 / -1;
+  }
 }
