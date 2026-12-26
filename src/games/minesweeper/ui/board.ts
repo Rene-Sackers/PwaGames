@@ -18,11 +18,11 @@ export interface Board {
 const svg = (body: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${body}</svg>`)}")`
 
-const FLAG_SHAPE = '<path d="M9 3l11 5-11 5zM7 3h2v17H7zM4 19h10v3H4z"/>'
+const FLAG_SHAPE = '<path stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 22V3.500M6 4h13l-3.500 4.500L19 13H6z"/>'
 /** Shapes are used as masks, so that they take the theme's colours. They differ by outline alone. */
 export const ICONS = {
   flag: svg(FLAG_SHAPE),
-  mine: svg('<circle cx="12" cy="12" r="6.5"/><path stroke="#000" stroke-width="2.5" stroke-linecap="round" d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>'),
+  mine: svg('<circle cx="12" cy="12" r="7"/><path stroke="#000" stroke-width="3" stroke-linecap="round" d="M12 2v20M2 12h20M5.200 5.200l13.600 13.600M18.800 5.200L5.200 18.800"/>'),
   boom: svg('<path fill-rule="evenodd" d="M12 0l2.6 6.3L21 3l-3.3 6.4L24 12l-6.3 2.6L21 21l-6.4-3.3L12 24l-2.6-6.3L3 21l3.3-6.4L0 12l6.3-2.6L3 3l6.4 3.3zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/>'),
   wrong: svg(`<g transform="translate(12 12) scale(.6) translate(-12 -12)">${FLAG_SHAPE}</g><path stroke="#000" stroke-width="2.6" stroke-linecap="round" d="M2 2l20 20M22 2L2 22"/>`),
 }

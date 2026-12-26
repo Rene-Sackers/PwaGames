@@ -7,7 +7,7 @@
  * Cell outlines are `outline` values; non-zero ones are 3px: use `outline-offset: -3px`.
  * Patterns are `background-image` values. A selected cell with a mistake keeps the selected
  * colours and uses --cell-selected-error-pattern. Ink on the selected cell uses --ink-selected-color.
- * Minesweeper: --mine-closed-bg fills a covered cell (its frame is --color-border-strong); open cells use
+ * Minesweeper: --mine-closed-bg fills a covered tile, --mine-closed-line outlines it; open cells use
  * --cell-bg, on which --mine-number-1..8 colour the numbers (at least 4.5:1).
  */
 
@@ -53,7 +53,8 @@
   --ink-selected-color: #ffffff;
   --given-weight: 700;
   --entered-weight: 500;
-  --mine-closed-bg: #cdd5e4;
+  --mine-closed-bg: #b7c6e8;
+  --mine-closed-line: transparent;
   --mine-number-1: #1a4fd0;
   --mine-number-2: #1b7a2b;
   --mine-number-3: #c3180c;
@@ -105,7 +106,8 @@
   --ink-selected-color: #0c1427;
   --given-weight: 700;
   --entered-weight: 500;
-  --mine-closed-bg: #3d4452;
+  --mine-closed-bg: #4a5672;
+  --mine-closed-line: transparent;
   --mine-number-1: #8fb4ff;
   --mine-number-2: #74d084;
   --mine-number-3: #ff8f85;
@@ -157,7 +159,8 @@
   --ink-selected-color: #fff8ea;
   --given-weight: 700;
   --entered-weight: 500;
-  --mine-closed-bg: #dcc596;
+  --mine-closed-bg: #d9bd85;
+  --mine-closed-line: transparent;
   --mine-number-1: #1c47a8;
   --mine-number-2: #2f6b1f;
   --mine-number-3: #a8200d;
@@ -209,7 +212,8 @@
   --ink-selected-color: #000000;
   --given-weight: 700;
   --entered-weight: 500;
-  --mine-closed-bg: #262c3a;
+  --mine-closed-bg: #2f3b57;
+  --mine-closed-line: transparent;
   --mine-number-1: #8fb4ff;
   --mine-number-2: #74d084;
   --mine-number-3: #ff8f85;
@@ -263,6 +267,7 @@
   --given-weight: 800;
   --entered-weight: 400;
   --mine-closed-bg: #ffffff;
+  --mine-closed-line: #000000;
   --mine-number-1: #000000;
   --mine-number-2: #000000;
   --mine-number-3: #000000;
@@ -316,6 +321,7 @@
   --given-weight: 800;
   --entered-weight: 400;
   --mine-closed-bg: #000000;
+  --mine-closed-line: #ffffff;
   --mine-number-1: #ffffff;
   --mine-number-2: #ffffff;
   --mine-number-3: #ffffff;
@@ -372,6 +378,7 @@
   --given-weight: 800;
   --entered-weight: 700;
   --mine-closed-bg: #aaddff;
+  --mine-closed-line: #000000;
   --mine-number-1: #0022aa;
   --mine-number-2: #006600;
   --mine-number-3: #aa0000;

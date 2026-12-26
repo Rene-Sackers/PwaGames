@@ -15,45 +15,40 @@
 }
 
 .minesweeper__board {
-  border: solid var(--board-line);
+  /* Reserved by the layout. */
+  border: solid transparent;
   border-width: 1px 0 0 1px;
   touch-action: none;
 }
 
-/* One element per cell: frame and symbol are pseudo-elements. */
+/* One element per cell: tile and symbol are pseudo-elements. Open cells are flat and have no lines. */
 .minesweeper__cell {
   position: absolute;
   width: var(--cell);
   height: var(--cell);
   overflow: hidden;
-  border: solid var(--board-line);
-  border-width: 0 1px 1px 0;
   background: var(--cell-bg);
-  font-size: calc(var(--cell) * 0.68);
-  font-weight: 800;
+  font-size: calc(var(--cell) * 0.6);
+  font-weight: 700;
   line-height: var(--cell);
   text-align: center;
   cursor: pointer;
 }
 
-/* Covered cells look raised: an inset frame, heavier below and to the right. */
-.minesweeper__cell[data-state='closed'],
-.minesweeper__cell[data-state='flag'],
-.minesweeper__cell[data-state='wrong'] {
-  background: var(--mine-closed-bg);
-}
-
+/* Covered cells are rounded tiles with a little space between them. */
 .minesweeper__cell[data-state='closed']::before,
 .minesweeper__cell[data-state='flag']::before,
-.minesweeper__cell[data-state='wrong']::before {
+.minesweeper__cell[data-state='wrong']::before,
+.minesweeper__cell[data-state='boom']::before {
   content: '';
   position: absolute;
-  top: 2px;
-  right: 2px;
-  bottom: 2px;
-  left: 2px;
-  border: solid var(--color-border-strong);
-  border-width: 1px max(3px, calc(var(--cell) * 0.08)) max(3px, calc(var(--cell) * 0.08)) 1px;
+  top: max(1px, calc(var(--cell) * 0.04));
+  right: max(1px, calc(var(--cell) * 0.04));
+  bottom: max(1px, calc(var(--cell) * 0.04));
+  left: max(1px, calc(var(--cell) * 0.04));
+  border: max(1px, calc(var(--cell) * 0.045)) solid var(--mine-closed-line);
+  border-radius: calc(var(--cell) * 0.2);
+  background: var(--mine-closed-bg);
 }
 
 .minesweeper__cell[data-state='flag']::after,
@@ -69,10 +64,10 @@
 
 .minesweeper__cell::after {
   position: absolute;
-  top: 14%;
-  right: 16%;
-  bottom: 18%;
-  left: 14%;
+  top: 22%;
+  right: 22%;
+  bottom: 22%;
+  left: 22%;
 }
 
 .minesweeper__cell[data-state='flag'] { color: var(--color-danger); }
@@ -82,17 +77,18 @@
 .minesweeper__cell[data-state='wrong']::after { --icon: var(--icon-wrong); }
 
 /* One small inverted cell: the mine that was opened. */
-.minesweeper__cell[data-state='boom'] {
+.minesweeper__cell[data-state='boom'] { color: var(--color-bg); }
+.minesweeper__cell[data-state='boom']::before {
+  border-color: var(--color-danger);
   background: var(--color-danger);
-  color: var(--color-bg);
 }
 
 .minesweeper__cell[data-state='boom']::after {
   --icon: var(--icon-boom);
-  top: 6%;
-  right: 6%;
-  bottom: 6%;
-  left: 6%;
+  top: 14%;
+  right: 14%;
+  bottom: 14%;
+  left: 14%;
 }
 
 .minesweeper__cell[data-n='1'] { color: var(--mine-number-1); }
@@ -105,6 +101,7 @@
 .minesweeper__cell[data-n='8'] { color: var(--mine-number-8); }
 
 .minesweeper__cell:focus-visible {
+  border-radius: calc(var(--cell) * 0.2);
   outline: var(--focus-ring);
   outline-offset: -3px;
 }
