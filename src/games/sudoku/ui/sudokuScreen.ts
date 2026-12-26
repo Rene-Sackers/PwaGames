@@ -1,5 +1,6 @@
 import type { GameContext, GameModule } from '../../../core/game'
 import { el } from '../../../app/dom'
+import { formatTime } from '../../../app/formatTime'
 import { interpretInk } from '../../../handwriting'
 import type { InkResult } from '../../../handwriting/types'
 import {
@@ -15,7 +16,7 @@ import { createControls } from './controls'
 import { computeLayout } from './layout'
 import { createPalmGuard } from '../../../app/palmGuard'
 import { createPenLayer } from './penLayer'
-import { computeView, formatTime } from './viewState'
+import { computeView } from './viewState'
 import type { MistakeMode, ViewOptions } from './viewState'
 import './sudoku.css'
 

@@ -9,6 +9,8 @@
  * colours and uses --cell-selected-error-pattern. Ink on the selected cell uses --ink-selected-color.
  * Minesweeper: --mine-closed-bg fills a covered tile, --mine-closed-line outlines it; open cells use
  * --cell-bg, on which --mine-number-1..8 colour the numbers (at least 4.5:1).
+ * Pipes: --pipe-line outlines a pipe, --pipe-dry and --pipe-water fill it, --pipe-tile-line separates
+ * the blocks on --cell-bg and --pipe-goal colours a destination that is still dry.
  */
 
 :root,
@@ -63,6 +65,11 @@
   --mine-number-6: #00707a;
   --mine-number-7: #1b1d21;
   --mine-number-8: #5f646d;
+  --pipe-line: #4a5261;
+  --pipe-dry: #ffffff;
+  --pipe-water: #2f7de1;
+  --pipe-tile-line: #e1e4ea;
+  --pipe-goal: #b45309;
 }
 
 [data-theme='dark'] {
@@ -116,6 +123,11 @@
   --mine-number-6: #4fd6d6;
   --mine-number-7: #f1f2f4;
   --mine-number-8: #b0b4bd;
+  --pipe-line: #aab0bc;
+  --pipe-dry: #1b1d21;
+  --pipe-water: #4d94f5;
+  --pipe-tile-line: #34383f;
+  --pipe-goal: #f2a65a;
 }
 
 [data-theme='sepia'] {
@@ -169,6 +181,11 @@
   --mine-number-6: #00626a;
   --mine-number-7: #2e2419;
   --mine-number-8: #665a48;
+  --pipe-line: #6b5638;
+  --pipe-dry: #fbf6ea;
+  --pipe-water: #2f73b8;
+  --pipe-tile-line: #e2d3b2;
+  --pipe-goal: #a34708;
 }
 
 [data-theme='midnight'] {
@@ -222,6 +239,11 @@
   --mine-number-6: #4fd6d6;
   --mine-number-7: #e5e7eb;
   --mine-number-8: #a0a5b0;
+  --pipe-line: #8d93a0;
+  --pipe-dry: #000000;
+  --pipe-water: #4d8df0;
+  --pipe-tile-line: #23262e;
+  --pipe-goal: #f2a65a;
 }
 
 /* Black, white and one light grey (row/column/box). Everything else is shape and weight. */
@@ -276,6 +298,11 @@
   --mine-number-6: #000000;
   --mine-number-7: #000000;
   --mine-number-8: #000000;
+  --pipe-line: #000000;
+  --pipe-dry: #ffffff;
+  --pipe-water: #000000;
+  --pipe-tile-line: #000000;
+  --pipe-goal: #000000;
 }
 
 /* The inverse of eink-mono. */
@@ -330,6 +357,11 @@
   --mine-number-6: #ffffff;
   --mine-number-7: #ffffff;
   --mine-number-8: #ffffff;
+  --pipe-line: #ffffff;
+  --pipe-dry: #000000;
+  --pipe-water: #ffffff;
+  --pipe-tile-line: #ffffff;
+  --pipe-goal: #ffffff;
 }
 
 /*
@@ -387,4 +419,9 @@
   --mine-number-6: #005566;
   --mine-number-7: #000000;
   --mine-number-8: #444444;
+  --pipe-line: #000000;
+  --pipe-dry: #ffffff;
+  --pipe-water: #0055dd;
+  --pipe-tile-line: #888888;
+  --pipe-goal: #aa0000;
 }

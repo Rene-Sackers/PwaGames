@@ -28,9 +28,3 @@ export function cellLabel(row: number, col: number, view: CellView): string {
   const name = typeof view === 'number' ? (view === 0 ? 'empty' : `number ${view}`) : NAMES[view]
   return `Row ${row + 1}, column ${col + 1}, ${name}`
 }
-
-export function formatTime(ms: number): string {
-  const seconds = Math.floor(ms / 1000)
-  const clock = `${String(Math.floor(seconds / 60) % 60).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
-  return seconds < 3600 ? clock.replace(/^0/, '') : `${Math.floor(seconds / 3600)}:${clock}`
-}

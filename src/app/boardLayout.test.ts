@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LEVELS } from '../types'
-import { chooseGrid, computeLayout, fromView, toView } from './layout'
+import { LEVELS } from '../games/minesweeper/types'
+import { chooseGrid, computeLayout, fromView, toView } from './boardLayout'
 
 const [easy, medium, hard, expert] = LEVELS
 const phone = { width: 360, height: 584, rem: 16 }

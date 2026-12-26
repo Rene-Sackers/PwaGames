@@ -1,8 +1,19 @@
-import type { Grid, LevelInfo } from '../types'
+/** Places a board of square cells and a group of tools on a game screen, without scrolling. */
+export interface Grid {
+  cols: number
+  rows: number
+}
 
-/** Smallest cell a new board is planned with, in CSS px. */
-export const MIN_CELL = 38
-const MIN_SIDE = 8
+/** Largest board: cells along the short and the long side. */
+export interface GridLimits {
+  short: number
+  long: number
+  /** Fewest cells on a side, however small the screen is. */
+  minSide?: number
+  /** Smallest cell a new board is planned with, in CSS px. */
+  minCell?: number
+}
+
 /** How much larger cells must get before the tools go to the unusual side. */
 const MODE_GAIN = 1.05
 
@@ -22,7 +33,7 @@ export interface Area {
 export interface Layout extends Grid {
   /** Where the tools go. */
   mode: 'below' | 'beside'
-  /** The board's columns are shown as rows; `cols` and `rows` are what is on screen. */
+  /** The board is turned to fit the screen; `cols` and `rows` are what is on screen. */
   transposed: boolean
   cell: number
   board: Box
@@ -52,18 +63,18 @@ function frame({ width, height, rem }: Area) {
 const cellFor = (space: { width: number; height: number }, cols: number, rows: number) =>
   Math.max(4, Math.floor(Math.min((space.width - 1) / cols, (space.height - 1) / rows)))
 
-/** Size of a new board: the most cells of at least MIN_CELL, within the level's limits. */
-export function chooseGrid(area: Area, { short, long }: Pick<LevelInfo, 'short' | 'long'>): Grid {
+/** Size of a new board: the most cells of at least `minCell`, within the limits. */
+export function chooseGrid(area: Area, { short, long, minSide = 8, minCell = 38 }: GridLimits): Grid {
   const { space, modes } = frame(area)
   const candidates = modes.map((mode) => {
     const free = space(mode)
     const narrow = free.width <= free.height
-    const fit = (length: number, max: number) => clamp(Math.floor((length - 1) / MIN_CELL), MIN_SIDE, max)
+    const fit = (length: number, max: number) => clamp(Math.floor((length - 1) / minCell), minSide, max)
     const cols = fit(free.width, narrow ? short : long)
     const rows = fit(free.height, narrow ? long : short)
     return { cols, rows, count: cols * rows, cell: cellFor(free, cols, rows) }
   })
-  const usable = (cell: number) => Math.min(cell, MIN_CELL)
+  const usable = (cell: number) => Math.min(cell, minCell)
   // Tappable cells first, then more of them, then larger ones.
   const { cols, rows } = candidates.reduce((best, c) =>
     (usable(c.cell) - usable(best.cell) || c.count - best.count || c.cell - best.cell) > 0 ? c : best,
@@ -72,7 +83,7 @@ export function chooseGrid(area: Area, { short, long }: Pick<LevelInfo, 'short' 
 }
 
 /** Fits an existing board, transposed or not, with the tools where the cells get clearly largest. */
-export function computeLayout(area: Area, grid: Grid): Layout {
+export function computeLayout(area: Area, grid: Grid, toolCount = 4): Layout {
   const { pad, gap, w, h, toolsHeight, side, space, modes } = frame(area)
   let mode = modes[0]
   let transposed = false
@@ -103,7 +114,7 @@ export function computeLayout(area: Area, grid: Grid): Layout {
   }
   const x = half(w - width - gap - side)
   const y = half(h - height)
-  const stack = Math.min(h, 4 * clamp(Math.round(h * 0.14), 48, 96) + 3 * gap)
+  const stack = Math.min(h, toolCount * clamp(Math.round(h * 0.14), 48, 96) + (toolCount - 1) * gap)
   return {
     ...layout,
     board: { x, y, width, height },
@@ -112,7 +123,7 @@ export function computeLayout(area: Area, grid: Grid): Layout {
   }
 }
 
-/** Board index to on-screen index and back. */
+/** Board index to on-screen index and back, with columns shown as rows when transposed. */
 export const toView = (cell: number, grid: Grid, transposed: boolean): number =>
   transposed ? (cell % grid.cols) * grid.rows + Math.floor(cell / grid.cols) : cell
 

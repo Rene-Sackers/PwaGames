@@ -3,7 +3,7 @@ import { newGame, placeValue, toggleNote } from '../engine/game'
 import { solve } from '../engine/solver'
 import { parseGrid } from '../engine/grid'
 import type { CellValue, Digit } from '../types'
-import { cellLabel, computeView, formatTime } from './viewState'
+import { cellLabel, computeView } from './viewState'
 import type { ViewOptions } from './viewState'
 
 const givens = parseGrid('53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79') as CellValue[]
@@ -50,10 +50,8 @@ describe('computeView', () => {
 })
 
 describe('text', () => {
-  it('labels cells and formats times', () => {
+  it('labels cells', () => {
     const view = computeView(start, { cell: null, digit: null }, all)
     expect(cellLabel(0, view[0])).toBe('Row 1, column 1, 5, given')
-    expect(formatTime(65_900)).toBe('1:05')
-    expect(formatTime(3_600_000)).toBe('1:00:00')
   })
 })

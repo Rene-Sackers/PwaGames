@@ -1,4 +1,23 @@
-import { HOLD_SLOP, LONG_PRESS_MS, releaseKind } from './gestures'
+/** Taps, long presses and pen strokes on a board of square cells. */
+const LONG_PRESS_MS = 450
+/** Distances as a fraction of a cell. */
+const HOLD_SLOP = 1 / 3
+const TAP_SLOP = 0.5
+const STROKE_LENGTH = 0.4
+
+export interface Release {
+  pointerType: string
+  /** Farthest the pointer got from where it went down, in cells. */
+  moved: number
+  /** The long press already acted. */
+  held: boolean
+}
+
+export function releaseKind({ pointerType, moved, held }: Release, penStroke: boolean): 'tap' | 'stroke' | null {
+  if (held) return null
+  if (penStroke && pointerType === 'pen') return moved > STROKE_LENGTH ? 'stroke' : 'tap'
+  return moved <= TAP_SLOP ? 'tap' : null
+}
 
 export interface BoardInputOptions {
   element: HTMLElement

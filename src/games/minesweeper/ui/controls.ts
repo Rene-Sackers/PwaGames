@@ -1,6 +1,6 @@
 import { button, el, icon } from '../../../app/dom'
 import { ICONS } from './board'
-import type { Layout } from './layout'
+import type { Layout } from '../../../app/boardLayout'
 
 export interface ControlActions {
   mode(): void

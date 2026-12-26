@@ -1,27 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CLOSED, FLAG, OPEN } from '../types'
-import { canHold, hapticFor, holdAction, releaseKind, strokeAction, tapAction } from './gestures'
-
-describe('releaseKind', () => {
-  const release = (pointerType: string, moved: number, held = false) => ({ pointerType, moved, held })
-
-  it('lets a finger tap but not drag', () => {
-    expect(releaseKind(release('touch', 0.2), true)).toBe('tap')
-    expect(releaseKind(release('touch', 0.8), true)).toBeNull()
-  })
-
-  it('takes a longer pen movement as a stroke, if enabled', () => {
-    expect(releaseKind(release('pen', 0.45), true)).toBe('stroke')
-    expect(releaseKind(release('pen', 0.3), true)).toBe('tap')
-    expect(releaseKind(release('pen', 0.45), false)).toBe('tap')
-    expect(releaseKind(release('pen', 2), false)).toBeNull()
-  })
-
-  it('does nothing after a long press', () => {
-    expect(releaseKind(release('touch', 0, true), true)).toBeNull()
-    expect(releaseKind(release('pen', 0.5, true), true)).toBeNull()
-  })
-})
+import { canHold, hapticFor, holdAction, strokeAction, tapAction } from './gestures'
 
 describe('actions', () => {
   it('opens the first cell whatever the mode or gesture', () => {

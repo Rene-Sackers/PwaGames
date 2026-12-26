@@ -1,7 +1,7 @@
 import { el } from '../../../app/dom'
 import type { Grid } from '../types'
-import { toView } from './layout'
-import type { Layout } from './layout'
+import { toView } from '../../../app/boardLayout'
+import type { Layout } from '../../../app/boardLayout'
 import { cellLabel } from './viewState'
 import type { CellView } from './viewState'
 
