@@ -11,6 +11,19 @@ let update: (() => void) | null = null
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((listener) => listener())
 
+const CHECK_INTERVAL = 60 * 60 * 1000
+
+/** An installed app can stay open for weeks, so look for a new version on resume, but not every time. */
+export function shouldCheckForUpdate(state: {
+  now: number
+  lastCheck: number
+  visible: boolean
+  online: boolean
+  pending: boolean
+}): boolean {
+  return state.visible && state.online && !state.pending && state.now - state.lastCheck >= CHECK_INTERVAL
+}
+
 export function initPwa(): void {
   addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault()
@@ -21,11 +34,27 @@ export function initPwa(): void {
     installEvent = null
     notify()
   })
+  let registration: ServiceWorkerRegistration | undefined
+  // Registering on page load is the first check.
+  let lastCheck = Date.now()
   const updateSW = registerSW({
     onNeedRefresh() {
-      update = () => void updateSW(true)
+      // In the session that first installed the app nothing waits, so only a reload helps.
+      update = () => (registration && !registration.waiting ? location.reload() : void updateSW(true))
       notify()
     },
+    onRegisteredSW(_url, registered) {
+      registration = registered
+    },
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (!registration) return
+    const now = Date.now()
+    const pending = update !== null || !!registration.installing || !!registration.waiting
+    const visible = document.visibilityState === 'visible'
+    if (!shouldCheckForUpdate({ now, lastCheck, visible, online: navigator.onLine, pending })) return
+    lastCheck = now
+    registration.update().catch(() => {})
   })
 }
 
