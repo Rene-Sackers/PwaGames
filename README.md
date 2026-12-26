@@ -39,6 +39,11 @@ Pen and touch Sudoku in four difficulties. The game is saved after every change 
 
 Digits written with a pen are recognised on the device.
 
+A 29k-parameter int8 CNN (digits 1-9) and a small scribble detector run in plain TypeScript, in a few ms on a desktop.
+They are trained on MNIST plus synthetic European-style pen strokes; see `scripts/handwriting/README.md`.
+MNIST test without zeros: 99.3%. Synthetic held-out templates: 99.8% read correctly.
+On synthetic ink no digit in 9,900 was taken for a scribble, and 94% of scribbles (3-11 passes) were caught; real pen data may score lower.
+
 ## Develop
 
 Needs Node 24 (or 22).
