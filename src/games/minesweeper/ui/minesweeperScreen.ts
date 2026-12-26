@@ -23,6 +23,8 @@ import './minesweeper.css'
 const UI_KEY = 'ui'
 /** A touch this soon after the pen is the writing hand. */
 const PALM_MS = 500
+/** Time to look at the board after hitting a mine, before the dialog covers it. */
+const LOST_DELAY_MS = 3000
 const NEW_GAME_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M12 5v14M5 12h14"/></svg>'
 
@@ -40,6 +42,7 @@ function mount(host: HTMLElement, context: GameContext) {
   let flagMode = store.get<{ flagMode?: boolean }>(UI_KEY)?.flagMode === true
   let visibleSince = document.visibilityState === 'hidden' ? null : performance.now()
   let timer = 0
+  let lostTimer = 0
   let board: Board | null = null
   let layout: Layout | null = null
   /** The cell the keyboard is on. */
@@ -119,12 +122,13 @@ function mount(host: HTMLElement, context: GameContext) {
     save()
     render()
     if (next.status !== before) {
+      clearTimeout(lostTimer)
       status.textContent = next.status === 'won' ? 'You won' : next.status === 'lost' ? 'You hit a mine' : ''
       schedule()
       if (next.status === 'won') {
         recordWon(store, next)
         void showWon(next)
-      } else if (next.status === 'lost') void showLost()
+      } else if (next.status === 'lost') lostTimer = window.setTimeout(() => void showLost(), LOST_DELAY_MS)
     }
   }
 
@@ -256,6 +260,7 @@ function mount(host: HTMLElement, context: GameContext) {
 
   async function chooseNewGame(): Promise<void> {
     if (choosing) return
+    clearTimeout(lostTimer)
     input.cancel()
     const stats = loadStats(store)
     const losing = state?.status === 'playing'
@@ -387,6 +392,7 @@ function mount(host: HTMLElement, context: GameContext) {
   return {
     unmount() {
       leave()
+      clearTimeout(lostTimer)
       alive = false
       input.destroy()
       observer.disconnect()
