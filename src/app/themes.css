@@ -301,7 +301,7 @@
   --pipe-line: #000000;
   --pipe-dry: #ffffff;
   --pipe-water: #000000;
-  --pipe-tile-line: #000000;
+  --pipe-tile-line: #bbbbbb;
   --pipe-goal: #000000;
 }
 
@@ -360,7 +360,7 @@
   --pipe-line: #ffffff;
   --pipe-dry: #000000;
   --pipe-water: #ffffff;
-  --pipe-tile-line: #ffffff;
+  --pipe-tile-line: #555555;
   --pipe-goal: #ffffff;
 }
 

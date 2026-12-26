@@ -1,0 +1,139 @@
+.pipes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Holds the board of the current game; only the board itself takes pointers. */
+.pipes__surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.pipes__board,
+.pipes__tools {
+  position: absolute;
+}
+
+.pipes__board {
+  /* Reserved by the layout; closes the separators of the cells. */
+  border: solid var(--pipe-tile-line);
+  border-width: 1px 0 0 1px;
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.pipes__cell {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--cell-bg);
+  cursor: pointer;
+}
+
+.pipes__cell > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The separators are part of the drawing, to lie below the pipes that cross them. */
+.pipes__edge {
+  fill: none;
+  stroke: var(--pipe-tile-line);
+  /* Half of it falls outside the cell: 1px remains. */
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.pipes__line,
+.pipes__fill {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.pipes__line {
+  stroke: var(--pipe-line);
+  stroke-width: 34;
+}
+
+.pipes__fill {
+  stroke: var(--pipe-dry);
+  stroke-width: 22;
+}
+
+.pipes__cell[data-wet] .pipes__fill { stroke: var(--pipe-water); }
+
+.pipes__tank,
+.pipes__house {
+  stroke: var(--pipe-line);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.pipes__tank { fill: var(--pipe-water); }
+
+/* A dry destination is hollow, one with water is filled and holds a drop. */
+.pipes__house {
+  fill: var(--cell-bg);
+  stroke: var(--pipe-goal);
+  stroke-width: 7;
+}
+
+.pipes__cell[data-wet] .pipes__house {
+  fill: var(--pipe-water);
+  stroke: var(--pipe-line);
+}
+
+.pipes__drop { fill: var(--cell-bg); }
+
+.pipes__cell[data-kind='destination']:not([data-wet]) .pipes__drop { display: none; }
+
+.pipes__cell:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.pipes__tools {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.pipes__tool,
+.pipes__count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.pipes__tool > .icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.pipes__tool > .icon + * {
+  margin-left: 0;
+}
+
+.pipes__count {
+  font-size: 1.4em;
+  font-weight: 800;
+}
+
+.pipes__count > .icon {
+  width: 1em;
+  height: 1em;
+}
