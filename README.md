@@ -16,7 +16,24 @@ Automatic (follows the device: e-ink hints first, then light/dark), Light, Dark,
 
 ## Sudoku
 
-Pen and touch Sudoku in four difficulties.
+Pen and touch Sudoku in four difficulties. The game is saved after every change and resumed directly; **+** in the header starts a new one.
+
+**Controls**
+
+- Tap a cell to select it (tap again to deselect), then tap a number. Tapping the number it holds clears it.
+- **Notes** switches the numbers to pencil marks; also **Clear**, **Undo** and **Redo**.
+- Pen: write a digit straight into a cell, scribble to clear it. Fingers and the mouse never write.
+- Keyboard: arrows, 1-9, 0 / Backspace / Delete, N (notes), Ctrl+Z, Ctrl+Y.
+
+**Notes** have fixed places, clockwise around the cell with 9 in the centre:
+
+```
+1 2 3
+8 9 4
+7 6 5
+```
+
+**Settings**: highlighting (row and column, box, same numbers), pen writing, scribble to clear, recognition speed, showing mistakes (never, duplicates, compared with the solution), tidying notes automatically, remaining counts and timer.
 
 ## Handwriting model
 

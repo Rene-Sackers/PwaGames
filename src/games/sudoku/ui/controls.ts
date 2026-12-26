@@ -107,6 +107,8 @@ export function createControls(actions: ControlActions): Controls {
       const { width, height, columns } = layout.numbers
       const w = width / columns
       const h = height / (9 / columns)
+      const rows = 4 / layout.tools.columns
+      tools.style.fontSize = `${Math.round(Math.min(22, Math.max(12, (layout.tools.height / rows) * 0.26)))}px`
       numbers.style.fontSize = `${Math.round(Math.min(w * 0.7, h * 0.48))}px`
     },
   }
