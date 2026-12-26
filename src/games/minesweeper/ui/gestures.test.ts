@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CLOSED, FLAG, OPEN } from '../types'
-import { canHold, holdAction, releaseKind, strokeAction, tapAction } from './gestures'
+import { canHold, hapticFor, holdAction, releaseKind, strokeAction, tapAction } from './gestures'
 
 describe('releaseKind', () => {
   const release = (pointerType: string, moved: number, held = false) => ({ pointerType, moved, held })
@@ -43,5 +43,12 @@ describe('actions', () => {
     expect(canHold('playing', FLAG)).toBe(true)
     expect(canHold('playing', OPEN)).toBe(false)
     expect(canHold('ready', CLOSED)).toBe(false)
+  })
+})
+
+describe('haptics', () => {
+  it('tells opening, flags, a mine and winning apart', () => {
+    expect([hapticFor('open', 'playing'), hapticFor('flag', 'playing')]).toEqual(['tick', 'firm'])
+    expect([hapticFor('openAround', 'lost'), hapticFor('open', 'won')]).toEqual(['failure', 'success'])
   })
 })

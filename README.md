@@ -50,7 +50,7 @@ Every board can be solved without guessing. Easy and Medium need only the number
 
 After a mine you can undo and continue or retry the same board; such a game does not count for best times.
 
-**Settings**: long press, pen stroke, opening around numbers and timer.
+**Settings**: long press, pen stroke, opening around numbers, vibration (Android only) and timer.
 
 ## Handwriting model
 

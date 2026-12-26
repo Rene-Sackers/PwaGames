@@ -1,5 +1,6 @@
 import type { GameContext, GameModule } from '../../../core/game'
 import { el } from '../../../app/dom'
+import { vibrate } from '../../../app/haptics'
 import { createPalmGuard } from '../../../app/palmGuard'
 import {
   addElapsed, canRedo, canUndo, minesLeft, newGame, openAround, openCell, progress, redo, retry, startGame,
@@ -13,7 +14,7 @@ import { createBoard } from './board'
 import type { Board } from './board'
 import { createBoardInput } from './boardInput'
 import { createControls } from './controls'
-import { canHold, holdAction, strokeAction, tapAction } from './gestures'
+import { canHold, hapticFor, holdAction, strokeAction, tapAction } from './gestures'
 import type { Action } from './gestures'
 import { chooseGrid, computeLayout, fromView, toView } from './layout'
 import type { Area, Layout } from './layout'
@@ -35,6 +36,7 @@ function mount(host: HTMLElement, context: GameContext) {
   const penStroke = settings.toggle('penStroke')
   const openAroundOn = settings.toggle('openAround')
   const showTimer = settings.toggle('showTimer')
+  const haptics = settings.toggle('haptics')
 
   let alive = true
   let choosing = false
@@ -97,26 +99,28 @@ function mount(host: HTMLElement, context: GameContext) {
     current = cell
     board?.setTabStop(cell)
     if (!action) return
-    if (action === 'start') return start(cell)
-    const change = { open: openCell, flag: toggleFlag, openAround }[action]
-    apply((s) => change(s, cell))
+    const change = action === 'start' ? null : { open: openCell, flag: toggleFlag, openAround }[action]
+    const changed = change ? apply((s) => change(s, cell)) : start(cell)
+    if (changed && haptics && state) vibrate(hapticFor(action, state.status))
   }
 
-  function start(cell: number): void {
-    apply((s) => {
+  function start(cell: number): boolean {
+    const started = apply((s) => {
       const { simple } = LEVELS.find((l) => l.id === s.level)!
       return startGame(s, cell, generateMines(s, cell, { simple }))
     })
     if (state) recordStarted(store, state.level)
     // Laying the mines is not playing time.
     if (visibleSince !== null) visibleSince = performance.now()
+    return started
   }
 
-  function apply(change: (current: MinesweeperState) => MinesweeperState): void {
-    if (!state) return
+  /** Returns whether the change did anything. */
+  function apply(change: (current: MinesweeperState) => MinesweeperState): boolean {
+    if (!state) return false
     countTime()
     const next = change(state)
-    if (next === state) return
+    if (next === state) return false
     const before = state.status
     state = next
     save()
@@ -130,6 +134,7 @@ function mount(host: HTMLElement, context: GameContext) {
         void showWon(next)
       } else if (next.status === 'lost') lostTimer = window.setTimeout(() => void showLost(), LOST_DELAY_MS)
     }
+    return true
   }
 
   function toggleMode(): void {

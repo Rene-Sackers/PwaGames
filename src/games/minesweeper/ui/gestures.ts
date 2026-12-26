@@ -1,3 +1,4 @@
+import type { Haptic } from '../../../app/haptics'
 import { OPEN } from '../types'
 import type { CellState, MinesweeperState } from '../types'
 
@@ -45,3 +46,10 @@ export const holdAction = (flagMode: boolean): Action => (flagMode ? 'open' : 'f
 /** A pen stroke flags in both modes; before the mines are laid it is a tap like any other. */
 export const strokeAction = (status: MinesweeperState['status']): Action =>
   status === 'ready' ? 'start' : 'flag'
+
+/** What an action that changed the game feels like. */
+export function hapticFor(action: Action, status: MinesweeperState['status']): Haptic {
+  if (status === 'lost') return 'failure'
+  if (status === 'won') return 'success'
+  return action === 'flag' ? 'firm' : 'tick'
+}
