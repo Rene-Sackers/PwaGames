@@ -12,13 +12,15 @@ export interface LevelInfo {
   long: number
   /** Mines per cell. */
   density: number
+  /** Boards need only the numbers, no trying out layouts or counting the mines left. */
+  simple: boolean
 }
 
 export const LEVELS: readonly LevelInfo[] = [
-  { id: 'easy', name: 'Easy', description: 'Small board, few mines', short: 9, long: 13, density: 0.123 },
-  { id: 'medium', name: 'Medium', description: 'Larger board, more mines', short: 13, long: 18, density: 0.156 },
-  { id: 'hard', name: 'Hard', description: 'Many mines, needs careful counting', short: 16, long: 22, density: 0.18 },
-  { id: 'expert', name: 'Expert', description: 'The largest and densest board', short: 16, long: 30, density: 0.206 },
+  { id: 'easy', name: 'Easy', description: 'Small board, few mines', short: 9, long: 13, density: 0.123, simple: true },
+  { id: 'medium', name: 'Medium', description: 'Larger board, more mines', short: 13, long: 18, density: 0.156, simple: true },
+  { id: 'hard', name: 'Hard', description: 'Many mines, needs careful counting', short: 16, long: 22, density: 0.18, simple: false },
+  { id: 'expert', name: 'Expert', description: 'The largest and densest board', short: 16, long: 30, density: 0.206, simple: false },
 ]
 
 export interface Grid {
