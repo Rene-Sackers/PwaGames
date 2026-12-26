@@ -17,10 +17,10 @@ export interface LevelInfo {
 }
 
 export const LEVELS: readonly LevelInfo[] = [
-  { id: 'easy', name: 'Easy', description: 'Small board, few destinations', short: 7, long: 9, destinations: 0.05, gaps: 0.2 },
-  { id: 'medium', name: 'Medium', description: 'Larger board, more destinations', short: 9, long: 12, destinations: 0.055, gaps: 0.15 },
-  { id: 'hard', name: 'Hard', description: 'Many destinations and decoys', short: 11, long: 15, destinations: 0.065, gaps: 0.1 },
-  { id: 'expert', name: 'Expert', description: 'The largest board, full of decoys', short: 14, long: 20, destinations: 0.075, gaps: 0.05 },
+  { id: 'easy', name: 'Easy', description: 'Small board, few destinations', short: 7, long: 9, destinations: 0.04, gaps: 0.3 },
+  { id: 'medium', name: 'Medium', description: 'Larger board, more destinations', short: 9, long: 12, destinations: 0.055, gaps: 0.18 },
+  { id: 'hard', name: 'Hard', description: 'Many destinations and decoys', short: 11, long: 15, destinations: 0.07, gaps: 0.1 },
+  { id: 'expert', name: 'Expert', description: 'The largest board, full of decoys', short: 14, long: 20, destinations: 0.09, gaps: 0.03 },
 ]
 
 export interface Grid {
