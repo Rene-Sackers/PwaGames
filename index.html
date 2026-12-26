@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PwaGames</title>
+    <meta name="description" content="Small offline games for phones, tablets and e-ink." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="PwaGames" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script>
+      // Theme before first paint, so e-ink screens do not flash. Mirrors src/app/theme.ts.
+      ;(function () {
+        var theme
+        try {
+          theme = JSON.parse(localStorage.getItem('pwagames:app:theme'))
+        } catch (e) {}
+        var match = function (q) {
+          return matchMedia(q).matches
+        }
+        if (!/^(light|dark|sepia|midnight|eink-mono|eink-mono-dark|eink-color)$/.test(theme)) {
+          theme = match('(monochrome)')
+            ? 'eink-mono'
+            : match('(update: slow) and (color)')
+              ? 'eink-color'
+              : match('(prefers-color-scheme: dark)')
+                ? 'dark'
+                : 'light'
+        }
+        var root = document.documentElement
+        root.setAttribute('data-theme', theme)
+        if (theme.indexOf('eink') === 0) root.setAttribute('data-eink', '')
+        root.style.background = { dark: '#1b1d21', sepia: '#f6eedd', midnight: '#000', 'eink-mono-dark': '#000' }[theme] || '#fff'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>PwaGames needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,318 @@
+/*
+ * All colours, per theme. A [data-theme] block works on <html> and on any element
+ * (the settings page uses that for its preview swatches), so every block is complete.
+ *
+ * Cell text: --cell-given-fg / --cell-entered-fg / --cell-note-fg are for --cell-bg and
+ * --cell-peer-bg; same, selected and error cells use their own -fg for all text.
+ * Cell outlines are `outline` values; non-zero ones are 3px: use `outline-offset: -3px`.
+ * Patterns are `background-image` values. A selected cell with a mistake keeps the selected
+ * colours and uses --cell-selected-error-pattern. Ink on the selected cell uses --ink-selected-color.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-text: #1b1d21;
+  --color-text-muted: #555a63;
+  --color-border: #d9dce2;
+  --color-border-strong: #848b96;
+  --color-accent: #2456c7;
+  --color-on-accent: #ffffff;
+  --color-danger: #b42318;
+  --focus-ring: 3px solid #2456c7;
+  --overlay-bg: rgba(15, 18, 24, 0.45);
+  --board-line: #c2c7d0;
+  --board-line-strong: #2b2f36;
+  --board-line-width: 1px;
+  --board-line-strong-width: 2px;
+  --cell-bg: #ffffff;
+  --cell-given-fg: #1b1d21;
+  --cell-entered-fg: #1f4fb8;
+  --cell-note-fg: #555a63;
+  --cell-peer-bg: #e9eef7;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #c8d9fa;
+  --cell-same-fg: #0c2a6e;
+  --cell-same-outline: 0 solid transparent;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #2456c7;
+  --cell-selected-fg: #ffffff;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: none;
+  --cell-error-bg: #fbdfdc;
+  --cell-error-fg: #9d150a;
+  --cell-error-outline: 0 solid transparent;
+  --cell-error-pattern: none;
+  --note-same-bg: #2456c7;
+  --note-same-fg: #ffffff;
+  --ink-color: #1b1d21;
+  --ink-selected-color: #ffffff;
+  --given-weight: 700;
+  --entered-weight: 500;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #1b1d21;
+  --color-surface: #25282e;
+  --color-text: #e7e8eb;
+  --color-text-muted: #a9adb6;
+  --color-border: #393d45;
+  --color-border-strong: #707682;
+  --color-accent: #93b2ff;
+  --color-on-accent: #0c1427;
+  --color-danger: #ff9d91;
+  --focus-ring: 3px solid #93b2ff;
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --board-line: #444953;
+  --board-line-strong: #a0a6b1;
+  --board-line-width: 1px;
+  --board-line-strong-width: 2px;
+  --cell-bg: #212429;
+  --cell-given-fg: #f1f2f4;
+  --cell-entered-fg: #9dbbff;
+  --cell-note-fg: #b0b4bd;
+  --cell-peer-bg: #2d323b;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #374a74;
+  --cell-same-fg: #edf2ff;
+  --cell-same-outline: 0 solid transparent;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #93b2ff;
+  --cell-selected-fg: #0c1427;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: none;
+  --cell-error-bg: #4d2523;
+  --cell-error-fg: #ffb7ad;
+  --cell-error-outline: 0 solid transparent;
+  --cell-error-pattern: none;
+  --note-same-bg: #93b2ff;
+  --note-same-fg: #0c1427;
+  --ink-color: #e7e8eb;
+  --ink-selected-color: #0c1427;
+  --given-weight: 700;
+  --entered-weight: 500;
+}
+
+[data-theme='sepia'] {
+  color-scheme: light;
+  --color-bg: #f6eedd;
+  --color-surface: #eee3ca;
+  --color-text: #382d20;
+  --color-text-muted: #61523d;
+  --color-border: #d6c6a3;
+  --color-border-strong: #897654;
+  --color-accent: #854712;
+  --color-on-accent: #fff8ea;
+  --color-danger: #962611;
+  --focus-ring: 3px solid #854712;
+  --overlay-bg: rgba(40, 28, 12, 0.45);
+  --board-line: #c8b590;
+  --board-line-strong: #4a3b28;
+  --board-line-width: 1px;
+  --board-line-strong-width: 2px;
+  --cell-bg: #fbf5e7;
+  --cell-given-fg: #2e2419;
+  --cell-entered-fg: #7a3f0c;
+  --cell-note-fg: #63543e;
+  --cell-peer-bg: #f0e3c5;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #e1ca98;
+  --cell-same-fg: #2f1f0a;
+  --cell-same-outline: 0 solid transparent;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #854712;
+  --cell-selected-fg: #fff8ea;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: none;
+  --cell-error-bg: #f2d0bf;
+  --cell-error-fg: #871d0b;
+  --cell-error-outline: 0 solid transparent;
+  --cell-error-pattern: none;
+  --note-same-bg: #854712;
+  --note-same-fg: #fff8ea;
+  --ink-color: #2e2419;
+  --ink-selected-color: #fff8ea;
+  --given-weight: 700;
+  --entered-weight: 500;
+}
+
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #0f1115;
+  --color-text: #d9dce2;
+  --color-text-muted: #989da8;
+  --color-border: #262931;
+  --color-border-strong: #5b616e;
+  --color-accent: #82a5f2;
+  --color-on-accent: #000000;
+  --color-danger: #ff968a;
+  --focus-ring: 3px solid #82a5f2;
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --board-line: #2b2f38;
+  --board-line-strong: #7b8290;
+  --board-line-width: 1px;
+  --board-line-strong-width: 2px;
+  --cell-bg: #000000;
+  --cell-given-fg: #e5e7eb;
+  --cell-entered-fg: #8fb0ff;
+  --cell-note-fg: #959aa5;
+  --cell-peer-bg: #131722;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #243456;
+  --cell-same-fg: #e1eaff;
+  --cell-same-outline: 0 solid transparent;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #82a5f2;
+  --cell-selected-fg: #000000;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: none;
+  --cell-error-bg: #3b1512;
+  --cell-error-fg: #ffa398;
+  --cell-error-outline: 0 solid transparent;
+  --cell-error-pattern: none;
+  --note-same-bg: #82a5f2;
+  --note-same-fg: #000000;
+  --ink-color: #d9dce2;
+  --ink-selected-color: #000000;
+  --given-weight: 700;
+  --entered-weight: 500;
+}
+
+/* Black, white and one light grey (row/column/box). Everything else is shape and weight. */
+[data-theme='eink-mono'] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #000000;
+  --color-border: #000000;
+  --color-border-strong: #000000;
+  --color-accent: #000000;
+  --color-on-accent: #ffffff;
+  --color-danger: #000000;
+  --focus-ring: 3px dashed #000000;
+  --overlay-bg: transparent;
+  --board-line: #000000;
+  --board-line-strong: #000000;
+  --board-line-width: 1px;
+  --board-line-strong-width: 4px;
+  --cell-bg: #ffffff;
+  --cell-given-fg: #000000;
+  --cell-entered-fg: #000000;
+  --cell-note-fg: #000000;
+  --cell-peer-bg: #dcdcdc;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #ffffff;
+  --cell-same-fg: #000000;
+  --cell-same-outline: 3px solid #000000;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #000000;
+  --cell-selected-fg: #ffffff;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 7px);
+  --cell-error-bg: #ffffff;
+  --cell-error-fg: #000000;
+  --cell-error-outline: 3px dashed #000000;
+  --cell-error-pattern: repeating-linear-gradient(45deg, #000000 0, #000000 1px, transparent 1px, transparent 7px);
+  --note-same-bg: #000000;
+  --note-same-fg: #ffffff;
+  --ink-color: #000000;
+  --ink-selected-color: #ffffff;
+  --given-weight: 800;
+  --entered-weight: 400;
+}
+
+/* The inverse of eink-mono. */
+[data-theme='eink-mono-dark'] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-text: #ffffff;
+  --color-text-muted: #ffffff;
+  --color-border: #ffffff;
+  --color-border-strong: #ffffff;
+  --color-accent: #ffffff;
+  --color-on-accent: #000000;
+  --color-danger: #ffffff;
+  --focus-ring: 3px dashed #ffffff;
+  --overlay-bg: transparent;
+  --board-line: #ffffff;
+  --board-line-strong: #ffffff;
+  --board-line-width: 1px;
+  --board-line-strong-width: 4px;
+  --cell-bg: #000000;
+  --cell-given-fg: #ffffff;
+  --cell-entered-fg: #ffffff;
+  --cell-note-fg: #ffffff;
+  --cell-peer-bg: #333333;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #000000;
+  --cell-same-fg: #ffffff;
+  --cell-same-outline: 3px solid #ffffff;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #ffffff;
+  --cell-selected-fg: #000000;
+  --cell-selected-outline: 0 solid transparent;
+  --cell-selected-error-pattern: repeating-linear-gradient(45deg, #000000 0, #000000 1px, transparent 1px, transparent 7px);
+  --cell-error-bg: #000000;
+  --cell-error-fg: #ffffff;
+  --cell-error-outline: 3px dashed #ffffff;
+  --cell-error-pattern: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 7px);
+  --note-same-bg: #ffffff;
+  --note-same-fg: #000000;
+  --ink-color: #ffffff;
+  --ink-selected-color: #000000;
+  --given-weight: 800;
+  --entered-weight: 400;
+}
+
+/*
+ * Kaleido colour is half resolution and washed out: saturated fills with clearly different
+ * hues, black text and lines on top for full sharpness.
+ */
+[data-theme='eink-color'] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #222222;
+  --color-border: #555555;
+  --color-border-strong: #000000;
+  --color-accent: #0033aa;
+  --color-on-accent: #ffffff;
+  --color-danger: #aa0000;
+  --focus-ring: 3px solid #0033aa;
+  --overlay-bg: transparent;
+  --board-line: #555555;
+  --board-line-strong: #000000;
+  --board-line-width: 1px;
+  --board-line-strong-width: 4px;
+  --cell-bg: #ffffff;
+  --cell-given-fg: #000000;
+  --cell-entered-fg: #0022aa;
+  --cell-note-fg: #111111;
+  --cell-peer-bg: #aaddff;
+  --cell-peer-pattern: none;
+  --cell-same-bg: #66dd66;
+  --cell-same-fg: #000000;
+  --cell-same-outline: 0 solid transparent;
+  --cell-same-pattern: none;
+  --cell-selected-bg: #ffdd00;
+  --cell-selected-fg: #000000;
+  --cell-selected-outline: 3px solid #000000;
+  --cell-selected-error-pattern: repeating-linear-gradient(45deg, #cc0000 0, #cc0000 2px, transparent 2px, transparent 8px);
+  --cell-error-bg: #ff8866;
+  --cell-error-fg: #000000;
+  --cell-error-outline: 3px solid #bb0000;
+  --cell-error-pattern: none;
+  --note-same-bg: #66dd66;
+  --note-same-fg: #000000;
+  --ink-color: #000000;
+  --ink-selected-color: #000000;
+  --given-weight: 800;
+  --entered-weight: 700;
+}
