@@ -1,4 +1,5 @@
 import { button, el, icon } from '../../../app/dom'
+import { REDO_ICON, UNDO_ICON } from '../../../app/icons'
 import { ICONS } from './board'
 import type { Layout } from '../../../app/boardLayout'
 
@@ -25,8 +26,6 @@ const svg = (paths: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${paths}</svg>`
 const OPEN_ICON = svg('<path d="M14 3l7 7M17.500 6.500L10 14M8 10l6 6-3 4c-3 2-8 0-8-5z"/>')
 const FLAG_ICON = svg('<path d="M7 21V4l12 5-12 5M4 21h8"/>')
-const UNDO_ICON = svg('<path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2" transform="translate(0 -2)"/>')
-const REDO_ICON = svg('<path d="M15 5l5 5-5 5M20 10H10a6 6 0 000 12h2" transform="translate(0 -2)"/>')
 
 export function createControls(actions: ControlActions): Controls {
   const count = document.createTextNode('')

@@ -2,6 +2,7 @@ import type { GameContext, GameModule } from '../../../core/game'
 import { el } from '../../../app/dom'
 import { formatTime } from '../../../app/formatTime'
 import { vibrate } from '../../../app/haptics'
+import { NEW_GAME_ICON } from '../../../app/icons'
 import { createPalmGuard } from '../../../app/palmGuard'
 import {
   addElapsed, canRedo, canUndo, minesLeft, newGame, openAround, openCell, progress, redo, retry, startGame,
@@ -27,8 +28,6 @@ const UI_KEY = 'ui'
 const PALM_MS = 500
 /** Time to look at the board after hitting a mine, before the dialog covers it. */
 const LOST_DELAY_MS = 3000
-const NEW_GAME_ICON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M12 5v14M5 12h14"/></svg>'
 
 const levelName = (state: MinesweeperState) => LEVELS.find((l) => l.id === state.level)!.name
 

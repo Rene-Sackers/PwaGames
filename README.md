@@ -52,6 +52,18 @@ After a mine you can undo and continue or retry the same board; such a game does
 
 **Settings**: long press, pen stroke, opening around numbers, vibration (Android only) and timer.
 
+## Pipes
+
+Turn the blocks until water flows from the source to every destination. Some blocks are decoys, loose ends don't matter and there can be several solutions.
+Four levels: higher ones have more destinations, more decoys and larger boards, as far as the screen allows. The board turns with the screen.
+
+**Controls**
+
+- Tap a block to turn it a quarter clockwise; hold it to turn it back. Once a pen is in use only the pen can hold.
+- Mouse: right click turns back. Keyboard: arrows, Enter or Space, B or Shift+Enter (turn back), Ctrl+Z, Ctrl+Y.
+
+**Settings**: hold to turn back, vibration (Android only) and timer.
+
 ## Handwriting model
 
 Digits written with a pen are recognised on the device.
