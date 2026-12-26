@@ -28,7 +28,9 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'any',
         categories: ['games'],
-        theme_color: '#ffffff',
+        // Left out on purpose: Android paints the navigation bar of the installed app in this fixed colour,
+        // whatever the theme. Without it the bar follows the device. The plugin would add its own default.
+        theme_color: undefined,
         background_color: '#ffffff',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
