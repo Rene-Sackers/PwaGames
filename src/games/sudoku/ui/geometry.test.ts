@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { cellAt, strokeBelongsTo } from './geometry'
-import { computeLayout } from './layout'
+import { computeLayout, numbersGap } from './layout'
 
 const layout = computeLayout({ width: 400, height: 700, rem: 16, thin: 1, thick: 2 })
 const { cell, offsets } = layout
@@ -51,7 +51,7 @@ describe('ink assignment', () => {
 
 describe('layout', () => {
   it.each([
-    [320, 500], [360, 570], [820, 1100], [1180, 740], [740, 290], [568, 260], [1404, 1780], [2200, 1570],
+    [320, 500], [360, 570], [375, 615], [412, 863], [820, 1100], [1180, 740], [740, 290], [568, 260], [1404, 1780], [2200, 1570],
   ])('fits %ix%i without overlap', (width, height) => {
     const l = computeLayout({ width, height, rem: 16, thin: 1, thick: 4 })
     const boxes = [l.board, l.numbers, l.tools]
@@ -62,5 +62,31 @@ describe('layout', () => {
         expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height).toBe(false)
       }
     }
+  })
+
+  // Game area: the viewport less the header of about 52 px.
+  const at = (width: number, height: number) => computeLayout({ width, height, rem: 16, thin: 1, thick: 4 })
+
+  it.each([
+    [320, 516], [360, 588], [375, 615], [390, 792], [412, 863], [430, 880],
+  ])('has two rows of 44 px number buttons at %ix%i, without shrinking the board', (width, height) => {
+    const l = at(width, height)
+    const { numbers, gap } = l
+    expect(l.mode).toBe('portrait')
+    expect(numbers.columns).toBe(width < 440 ? 5 : 9)
+    expect((numbers.width - 4 * numbersGap(numbers, gap)) / 5).toBeGreaterThanOrEqual(44)
+    expect((numbers.height - gap) / 2).toBeGreaterThanOrEqual(44)
+    // Still as wide as the screen allows.
+    const pad = Math.round(width * 0.012)
+    expect(l.cell).toBe(Math.floor((width - 2 * pad - 22) / 9))
+  })
+
+  it.each([
+    [440, 800], [600, 900], [820, 1100], [1404, 1780],
+  ])('keeps one row of nine number buttons at %ix%i', (width, height) => {
+    const { numbers, gap } = at(width, height)
+    expect(numbers.columns).toBe(9)
+    expect((numbers.width - 8 * numbersGap(numbers, gap)) / 9).toBeGreaterThanOrEqual(44)
+    expect(numbers.height).toBeGreaterThanOrEqual(44)
   })
 })

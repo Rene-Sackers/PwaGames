@@ -26,6 +26,10 @@ export interface LayoutInput {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
+/** Space between number buttons; a single row of nine has none to spare. */
+export const numbersGap = ({ width, columns }: Layout['numbers'], gap: number): number =>
+  columns === 9 ? Math.min(gap, Math.floor(width / 90)) : gap
+
 /** Everything in whole pixels, so that lines and cells stay crisp. */
 export function computeLayout({ width, height, rem, thin, thick }: LayoutInput): Layout {
   const pad = clamp(Math.round(Math.min(width, height) * 0.012), 2, 16)
@@ -46,19 +50,21 @@ export function computeLayout({ width, height, rem, thin, thick }: LayoutInput):
   const square = (x: number, y: number, size: number): Box => ({ x, y, width: size, height: size })
   const half = (space: number) => pad + Math.max(0, Math.floor(space / 2))
 
-  const portrait = (): Layout => {
+  const portrait = (columns: 9 | 5): Layout => {
     const nh = clamp(Math.round(h * 0.085), 44, 104)
     const th = clamp(Math.round(h * 0.07), 44, 76)
-    const cell = cellFor(Math.min(w, h - nh - th - 2 * gap))
+    const numbersHeight = columns === 9 ? nh : 2 * nh + gap
+    const cell = cellFor(Math.min(w, h - numbersHeight - th - 2 * gap))
     const size = 9 * cell + lines
-    const row = Math.min(w, Math.max(size, 420))
-    const y = half(h - size - nh - th - 2 * gap)
+    // 428 px holds nine 44 px buttons.
+    const row = Math.min(w, Math.max(size, 428))
+    const y = half(h - size - numbersHeight - th - 2 * gap)
     return make(
       'portrait',
       cell,
       square(half(w - size), y, size),
-      { x: half(w - row), y: y + size + gap, width: row, height: nh, columns: 9 },
-      { x: half(w - row), y: y + size + nh + 2 * gap, width: row, height: th, columns: 4 },
+      { x: half(w - row), y: y + size + gap, width: row, height: numbersHeight, columns },
+      { x: half(w - row), y: y + size + numbersHeight + 2 * gap, width: row, height: th, columns: 4 },
     )
   }
 
@@ -99,11 +105,15 @@ export function computeLayout({ width, height, rem, thin, thick }: LayoutInput):
     )
   }
 
-  const stacked = portrait()
+  const stacked = portrait(9)
   let beside = landscape()
   if (height < 500) {
     const compact = sidePad()
     if (compact.cell * 0.9 > beside.cell) beside = compact
   }
-  return stacked.cell >= beside.cell ? stacked : beside
+  // Compared with one row of numbers, so that a second row never turns a portrait screen into landscape.
+  if (stacked.cell < beside.cell) return beside
+  const { numbers } = stacked
+  const narrow = (numbers.width - 8 * numbersGap(numbers, gap)) / 9 < 44
+  return narrow ? portrait(5) : stacked
 }

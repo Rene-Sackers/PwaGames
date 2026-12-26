@@ -1,6 +1,7 @@
 import { button, el, icon } from '../../../app/dom'
 import { DIGITS } from '../types'
 import type { Digit } from '../types'
+import { numbersGap } from './layout'
 import type { Layout } from './layout'
 
 export interface ControlActions {
@@ -40,7 +41,7 @@ function place(node: HTMLElement, box: Layout['numbers'], gap: number): void {
     width: `${box.width}px`,
     height: `${box.height}px`,
     gridTemplateColumns: `repeat(${box.columns}, minmax(0, 1fr))`,
-    gap: `${box.columns === 9 ? Math.min(gap, Math.floor(box.width / 90)) : gap}px`,
+    gap: `${numbersGap(box, gap)}px`,
   })
 }
 
@@ -106,7 +107,7 @@ export function createControls(actions: ControlActions): Controls {
       place(tools, layout.tools, layout.gap)
       const { width, height, columns } = layout.numbers
       const w = width / columns
-      const h = height / (9 / columns)
+      const h = height / Math.ceil(9 / columns)
       const rows = 4 / layout.tools.columns
       tools.style.fontSize = `${Math.round(Math.min(22, Math.max(12, (layout.tools.height / rows) * 0.26)))}px`
       numbers.style.fontSize = `${Math.round(Math.min(w * 0.7, h * 0.48))}px`
