@@ -5,7 +5,8 @@ Vite + TypeScript, no UI framework, no runtime dependencies. Static files only.
 - `src/core` – contracts shared by the shell and all games: `game.ts`, `settings.ts`, `storage.ts`, `theme.ts`
 - `src/app` – shell: hash router, main menu, settings page, dialogs, `themes.css`, PWA registration
 - `src/games/registry.ts` – list of all `GameDefinition`s; adding a game means adding a folder and one entry here
-- `src/games/sudoku` – `engine/` (pure logic, no DOM), `ui/`, `settings.ts`, `types.ts`
+- `src/games/sudoku`, `src/games/minesweeper` – `engine/` (pure logic, no DOM), `ui/`, `settings.ts`, `types.ts`
+- `src/app/palmGuard.ts` – keeps a resting hand from pressing buttons; for every game that is played with a pen
 - `src/handwriting` – offline digit recognition and scribble detection, reusable by other games
 
 ## E-ink rules

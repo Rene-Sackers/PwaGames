@@ -7,6 +7,8 @@
  * Cell outlines are `outline` values; non-zero ones are 3px: use `outline-offset: -3px`.
  * Patterns are `background-image` values. A selected cell with a mistake keeps the selected
  * colours and uses --cell-selected-error-pattern. Ink on the selected cell uses --ink-selected-color.
+ * Minesweeper: --mine-closed-bg fills a covered cell (its frame is --color-border-strong); open cells use
+ * --cell-bg, on which --mine-number-1..8 colour the numbers (at least 4.5:1).
  */
 
 :root,
@@ -51,6 +53,15 @@
   --ink-selected-color: #ffffff;
   --given-weight: 700;
   --entered-weight: 500;
+  --mine-closed-bg: #cdd5e4;
+  --mine-number-1: #1a4fd0;
+  --mine-number-2: #1b7a2b;
+  --mine-number-3: #c3180c;
+  --mine-number-4: #4a1a8c;
+  --mine-number-5: #8c3a00;
+  --mine-number-6: #00707a;
+  --mine-number-7: #1b1d21;
+  --mine-number-8: #5f646d;
 }
 
 [data-theme='dark'] {
@@ -94,6 +105,15 @@
   --ink-selected-color: #0c1427;
   --given-weight: 700;
   --entered-weight: 500;
+  --mine-closed-bg: #3d4452;
+  --mine-number-1: #8fb4ff;
+  --mine-number-2: #74d084;
+  --mine-number-3: #ff8f85;
+  --mine-number-4: #c9a2ff;
+  --mine-number-5: #f2a65a;
+  --mine-number-6: #4fd6d6;
+  --mine-number-7: #f1f2f4;
+  --mine-number-8: #b0b4bd;
 }
 
 [data-theme='sepia'] {
@@ -137,6 +157,15 @@
   --ink-selected-color: #fff8ea;
   --given-weight: 700;
   --entered-weight: 500;
+  --mine-closed-bg: #dcc596;
+  --mine-number-1: #1c47a8;
+  --mine-number-2: #2f6b1f;
+  --mine-number-3: #a8200d;
+  --mine-number-4: #53217f;
+  --mine-number-5: #8a3c00;
+  --mine-number-6: #00626a;
+  --mine-number-7: #2e2419;
+  --mine-number-8: #665a48;
 }
 
 [data-theme='midnight'] {
@@ -180,6 +209,15 @@
   --ink-selected-color: #000000;
   --given-weight: 700;
   --entered-weight: 500;
+  --mine-closed-bg: #262c3a;
+  --mine-number-1: #8fb4ff;
+  --mine-number-2: #74d084;
+  --mine-number-3: #ff8f85;
+  --mine-number-4: #c9a2ff;
+  --mine-number-5: #f2a65a;
+  --mine-number-6: #4fd6d6;
+  --mine-number-7: #e5e7eb;
+  --mine-number-8: #a0a5b0;
 }
 
 /* Black, white and one light grey (row/column/box). Everything else is shape and weight. */
@@ -224,6 +262,15 @@
   --ink-selected-color: #ffffff;
   --given-weight: 800;
   --entered-weight: 400;
+  --mine-closed-bg: #ffffff;
+  --mine-number-1: #000000;
+  --mine-number-2: #000000;
+  --mine-number-3: #000000;
+  --mine-number-4: #000000;
+  --mine-number-5: #000000;
+  --mine-number-6: #000000;
+  --mine-number-7: #000000;
+  --mine-number-8: #000000;
 }
 
 /* The inverse of eink-mono. */
@@ -268,6 +315,15 @@
   --ink-selected-color: #000000;
   --given-weight: 800;
   --entered-weight: 400;
+  --mine-closed-bg: #000000;
+  --mine-number-1: #ffffff;
+  --mine-number-2: #ffffff;
+  --mine-number-3: #ffffff;
+  --mine-number-4: #ffffff;
+  --mine-number-5: #ffffff;
+  --mine-number-6: #ffffff;
+  --mine-number-7: #ffffff;
+  --mine-number-8: #ffffff;
 }
 
 /*
@@ -315,4 +371,13 @@
   --ink-selected-color: #000000;
   --given-weight: 800;
   --entered-weight: 700;
+  --mine-closed-bg: #aaddff;
+  --mine-number-1: #0022aa;
+  --mine-number-2: #006600;
+  --mine-number-3: #aa0000;
+  --mine-number-4: #550088;
+  --mine-number-5: #883300;
+  --mine-number-6: #005566;
+  --mine-number-7: #000000;
+  --mine-number-8: #444444;
 }

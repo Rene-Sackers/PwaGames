@@ -1,0 +1,155 @@
+.minesweeper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.minesweeper__board,
+.minesweeper__tools {
+  position: absolute;
+}
+
+.minesweeper__board {
+  border: solid var(--board-line);
+  border-width: 1px 0 0 1px;
+  touch-action: none;
+}
+
+/* One element per cell: frame and symbol are pseudo-elements. */
+.minesweeper__cell {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  overflow: hidden;
+  border: solid var(--board-line);
+  border-width: 0 1px 1px 0;
+  background: var(--cell-bg);
+  font-size: calc(var(--cell) * 0.68);
+  font-weight: 800;
+  line-height: var(--cell);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Covered cells look raised: an inset frame, heavier below and to the right. */
+.minesweeper__cell[data-state='closed'],
+.minesweeper__cell[data-state='flag'],
+.minesweeper__cell[data-state='wrong'] {
+  background: var(--mine-closed-bg);
+}
+
+.minesweeper__cell[data-state='closed']::before,
+.minesweeper__cell[data-state='flag']::before,
+.minesweeper__cell[data-state='wrong']::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  left: 2px;
+  border: solid var(--color-border-strong);
+  border-width: 1px max(3px, calc(var(--cell) * 0.08)) max(3px, calc(var(--cell) * 0.08)) 1px;
+}
+
+.minesweeper__cell[data-state='flag']::after,
+.minesweeper__cell[data-state='mine']::after,
+.minesweeper__cell[data-state='boom']::after,
+.minesweeper__cell[data-state='wrong']::after,
+.minesweeper__mine-icon {
+  content: '';
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.minesweeper__cell::after {
+  position: absolute;
+  top: 14%;
+  right: 16%;
+  bottom: 18%;
+  left: 14%;
+}
+
+.minesweeper__cell[data-state='flag'] { color: var(--color-danger); }
+.minesweeper__cell[data-state='flag']::after { --icon: var(--icon-flag); }
+.minesweeper__cell[data-state='mine']::after { --icon: var(--icon-mine); }
+.minesweeper__cell[data-state='wrong'] { color: var(--color-text); }
+.minesweeper__cell[data-state='wrong']::after { --icon: var(--icon-wrong); }
+
+/* One small inverted cell: the mine that was opened. */
+.minesweeper__cell[data-state='boom'] {
+  background: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.minesweeper__cell[data-state='boom']::after {
+  --icon: var(--icon-boom);
+  top: 6%;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+}
+
+.minesweeper__cell[data-n='1'] { color: var(--mine-number-1); }
+.minesweeper__cell[data-n='2'] { color: var(--mine-number-2); }
+.minesweeper__cell[data-n='3'] { color: var(--mine-number-3); }
+.minesweeper__cell[data-n='4'] { color: var(--mine-number-4); }
+.minesweeper__cell[data-n='5'] { color: var(--mine-number-5); }
+.minesweeper__cell[data-n='6'] { color: var(--mine-number-6); }
+.minesweeper__cell[data-n='7'] { color: var(--mine-number-7); }
+.minesweeper__cell[data-n='8'] { color: var(--mine-number-8); }
+
+.minesweeper__cell:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.minesweeper__tools {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.minesweeper__tool,
+.minesweeper__count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.minesweeper__tool > .icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.minesweeper__tool > .icon + * {
+  margin-left: 0;
+}
+
+.minesweeper__count {
+  font-size: 1.4em;
+  font-weight: 800;
+}
+
+.minesweeper__mine-icon {
+  --icon: var(--icon-mine);
+  width: 1em;
+  height: 1em;
+}
+
+/* Holds the board of the current game; only the board itself takes pointers. */
+.minesweeper__surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

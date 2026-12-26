@@ -35,6 +35,23 @@ Pen and touch Sudoku in four difficulties. The game is saved after every change 
 
 **Settings**: highlighting (row and column, box, same numbers), pen writing, scribble to clear, recognition speed, showing mistakes (never, duplicates, compared with the solution), tidying notes automatically, remaining counts and timer.
 
+## Minesweeper
+
+Four levels. The board is made to fit the screen, so its size differs per device; it turns with the screen.
+Every board can be solved without guessing. Easy and Medium need only the numbers; Hard and Expert may also need trying out possibilities or counting the mines left.
+
+**Controls**
+
+- Tap a cell to open it; the first tap always opens an empty area. The **Open/Flag** button switches what a tap does.
+- Hold a cell to do the opposite. Once a pen is in use only the pen can do this, because a finger that stays down is then the resting hand.
+- Pen: draw a short line through a cell to place or remove a flag.
+- Tap a number with all its flags placed to open the cells around it.
+- Mouse: right click flags. Keyboard: arrows, Enter or Space, F (flag), M (switch mode), Ctrl+Z, Ctrl+Y.
+
+After a mine you can undo and continue or retry the same board; such a game does not count for best times.
+
+**Settings**: long press, pen stroke, opening around numbers and timer.
+
 ## Handwriting model
 
 Digits written with a pen are recognised on the device.
