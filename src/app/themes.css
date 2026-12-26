@@ -40,7 +40,7 @@
   --cell-selected-bg: #2456c7;
   --cell-selected-fg: #ffffff;
   --cell-selected-outline: 0 solid transparent;
-  --cell-selected-error-pattern: none;
+  --cell-selected-error-pattern: linear-gradient(to top, #ffb4ab 0, #ffb4ab 14%, transparent 14%);
   --cell-error-bg: #fbdfdc;
   --cell-error-fg: #9d150a;
   --cell-error-outline: 0 solid transparent;
@@ -83,7 +83,7 @@
   --cell-selected-bg: #93b2ff;
   --cell-selected-fg: #0c1427;
   --cell-selected-outline: 0 solid transparent;
-  --cell-selected-error-pattern: none;
+  --cell-selected-error-pattern: linear-gradient(to top, #8c1d13 0, #8c1d13 14%, transparent 14%);
   --cell-error-bg: #4d2523;
   --cell-error-fg: #ffb7ad;
   --cell-error-outline: 0 solid transparent;
@@ -126,7 +126,7 @@
   --cell-selected-bg: #854712;
   --cell-selected-fg: #fff8ea;
   --cell-selected-outline: 0 solid transparent;
-  --cell-selected-error-pattern: none;
+  --cell-selected-error-pattern: linear-gradient(to top, #ffab91 0, #ffab91 14%, transparent 14%);
   --cell-error-bg: #f2d0bf;
   --cell-error-fg: #871d0b;
   --cell-error-outline: 0 solid transparent;
@@ -169,7 +169,7 @@
   --cell-selected-bg: #82a5f2;
   --cell-selected-fg: #000000;
   --cell-selected-outline: 0 solid transparent;
-  --cell-selected-error-pattern: none;
+  --cell-selected-error-pattern: linear-gradient(to top, #8c1d13 0, #8c1d13 14%, transparent 14%);
   --cell-error-bg: #3b1512;
   --cell-error-fg: #ffa398;
   --cell-error-outline: 0 solid transparent;

@@ -1,0 +1,208 @@
+.sudoku {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sudoku__board,
+.sudoku__numbers,
+.sudoku__tools {
+  position: absolute;
+}
+
+.sudoku__board {
+  background: var(--cell-bg);
+  touch-action: none;
+}
+
+.sudoku__line {
+  position: absolute;
+  background: var(--board-line);
+}
+
+.sudoku__line--strong {
+  background: var(--board-line-strong);
+}
+
+.sudoku__cell {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  overflow: hidden;
+  background-color: var(--cell-bg);
+  color: var(--cell-entered-fg);
+  cursor: pointer;
+}
+
+.sudoku__cell[data-given] {
+  color: var(--cell-given-fg);
+}
+
+.sudoku__value,
+.sudoku__notes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.sudoku__value {
+  font-size: calc(var(--cell) * 0.66);
+  line-height: var(--cell);
+  text-align: center;
+  font-weight: var(--entered-weight);
+}
+
+.sudoku__cell[data-given] .sudoku__value {
+  font-weight: var(--given-weight);
+}
+
+.sudoku__note {
+  position: absolute;
+  visibility: hidden;
+  width: 33.34%;
+  height: 33.34%;
+  color: var(--cell-note-fg);
+  font-size: calc(var(--cell) * 0.31);
+  font-weight: 600;
+  line-height: calc(var(--cell) / 3);
+  text-align: center;
+}
+
+.sudoku__note[data-on] {
+  visibility: visible;
+}
+
+.sudoku__note--0, .sudoku__note--1, .sudoku__note--2 { top: 0; }
+.sudoku__note--3, .sudoku__note--4, .sudoku__note--5 { top: 33.33%; }
+.sudoku__note--6, .sudoku__note--7, .sudoku__note--8 { top: 66.66%; }
+.sudoku__note--0, .sudoku__note--3, .sudoku__note--6 { left: 0; }
+.sudoku__note--1, .sudoku__note--4, .sudoku__note--7 { left: 33.33%; }
+.sudoku__note--2, .sudoku__note--5, .sudoku__note--8 { left: 66.66%; }
+
+.sudoku__cell[data-state='peer'] {
+  background-color: var(--cell-peer-bg);
+  background-image: var(--cell-peer-pattern);
+}
+
+.sudoku__cell[data-state='same'] {
+  background-color: var(--cell-same-bg);
+  background-image: var(--cell-same-pattern);
+  color: var(--cell-same-fg);
+  outline: var(--cell-same-outline);
+  outline-offset: -3px;
+}
+
+.sudoku__cell[data-state='error'] {
+  background-color: var(--cell-error-bg);
+  background-image: var(--cell-error-pattern);
+  color: var(--cell-error-fg);
+  outline: var(--cell-error-outline);
+  outline-offset: -3px;
+}
+
+/* Keeps the digit readable on a patterned cell. */
+.sudoku__cell[data-error] .sudoku__value {
+  top: 18%;
+  right: 22%;
+  bottom: 18%;
+  left: 22%;
+  background: var(--cell-error-bg);
+  line-height: calc(var(--cell) * 0.64);
+}
+
+.sudoku__cell[data-state='selected'] {
+  background-color: var(--cell-selected-bg);
+  color: var(--cell-selected-fg);
+  outline: var(--cell-selected-outline);
+  outline-offset: -3px;
+}
+
+.sudoku__cell[data-state='selected'] .sudoku__note {
+  color: var(--cell-selected-fg);
+}
+
+.sudoku__cell[data-state='selected'][data-error] {
+  background-image: var(--cell-selected-error-pattern);
+}
+
+.sudoku__cell[data-state='selected'][data-error] .sudoku__value {
+  background: var(--cell-selected-bg);
+}
+
+.sudoku__note[data-same] {
+  background: var(--note-same-bg);
+  color: var(--note-same-fg);
+}
+
+.sudoku__cell:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.sudoku__ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sudoku__numbers,
+.sudoku__tools {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.sudoku__digit,
+.sudoku__tool {
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1.1;
+  touch-action: manipulation;
+}
+
+.sudoku__digit-label {
+  font-weight: 700;
+}
+
+.sudoku__count {
+  font-size: max(10px, 0.42em);
+  font-weight: 500;
+}
+
+.sudoku__count:empty {
+  display: none;
+}
+
+.sudoku__digit[data-done] {
+  border-style: dotted;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.sudoku__digit[data-done] .sudoku__digit-label {
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.sudoku__tool > .icon {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.sudoku__tool > .icon + * {
+  margin-left: 0;
+  font-size: 0.75rem;
+}
