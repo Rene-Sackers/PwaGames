@@ -1,5 +1,7 @@
 # PwaGames
 
+**Play: https://rene-sackers.github.io/PwaGames/**
+
 Small offline games in the browser, made for phones, tablets and especially e-ink tablets. A static installable web app: TypeScript and Vite, no UI framework, no server.
 
 ## Features
