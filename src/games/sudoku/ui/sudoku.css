@@ -108,7 +108,8 @@
   outline-offset: -3px;
 }
 
-/* Keeps the digit readable on a patterned cell. */
+/* Keeps the digits and notes readable on a patterned cell. */
+.sudoku__cell[data-state='peer'] .sudoku__value:not(:empty),
 .sudoku__cell[data-error] .sudoku__value {
   top: 18%;
   right: 22%;
@@ -116,6 +117,15 @@
   left: 22%;
   background: var(--cell-error-bg);
   line-height: calc(var(--cell) * 0.64);
+}
+
+.sudoku__cell[data-state='peer'] .sudoku__value:not(:empty) {
+  background: var(--cell-peer-bg);
+}
+
+/* Narrower than the note, so that the pattern still shows in a cell full of notes. */
+.sudoku__cell[data-state='peer'] .sudoku__note:not([data-same]) {
+  background: linear-gradient(var(--cell-peer-bg), var(--cell-peer-bg)) center / 56% 100% no-repeat;
 }
 
 .sudoku__cell[data-state='selected'] {
