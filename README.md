@@ -4,6 +4,12 @@
 
 Small offline games in the browser, made for phones, tablets and especially e-ink tablets. A static installable web app: TypeScript and Vite, no UI framework, no server.
 
+[![Sudoku, Minesweeper and Pipes, each shown on a phone in a different theme](docs/games.png)](https://rene-sackers.github.io/PwaGames/)
+
+**Seven themes, three of them made for e-ink:**
+
+![The seven themes: Light, Dark, Sepia, Midnight, E-ink black/white, E-ink inverted and E-ink colour](docs/themes.png)
+
 ## Features
 
 - Installable, works fully offline after the first visit, also from a sub-path such as GitHub Pages.
