@@ -32,7 +32,8 @@ export interface PenLayer {
 
 export function createPenLayer(options: PenLayerOptions): PenLayer {
   const { board, canvas } = options
-  const context = canvas.getContext('2d', { desynchronized: true }) as CanvasRenderingContext2D | null
+  // Not `desynchronized`: that may put the canvas in an opaque overlay, which hides the board.
+  const context = canvas.getContext('2d')
   let geometry: BoardGeometry = { offsets: [0, 0, 0, 0, 0, 0, 0, 0, 0], cell: 1 }
   let origin = { x: 0, y: 0 }
   /** Finished strokes waiting for more. */
