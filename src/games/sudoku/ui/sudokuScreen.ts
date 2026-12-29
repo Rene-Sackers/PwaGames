@@ -180,8 +180,10 @@ function mount(host: HTMLElement, context: GameContext) {
     if (state.puzzle.givens[cell] !== 0) return
     if (result.kind === 'digit') {
       const { digit } = result.recognition
+      // Notes keep the selection, so you can pencil in several cells while looking at one.
+      if (ui.notesMode) return apply((s) => toggleNote(s, cell, digit))
       select(cell)
-      apply((s) => (ui.notesMode ? toggleNote(s, cell, digit) : placeValue(s, cell, digit, { autoRemoveNotes })))
+      apply((s) => placeValue(s, cell, digit, { autoRemoveNotes }))
     } else if (result.kind === 'scribble' && scribbleErase) {
       select(cell)
       apply((s) => clearCell(s, cell))
