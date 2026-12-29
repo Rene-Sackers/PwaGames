@@ -12,7 +12,7 @@ const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((listener) => listener())
 
 const CHECK_INTERVAL = 60 * 60 * 1000
-const CHECK_TIMEOUT = 20 * 1000
+const CHECK_TIMEOUT = 5 * 1000
 const LAST_CHECK_KEY = 'lastUpdateCheck'
 
 let registration: ServiceWorkerRegistration | undefined
@@ -48,9 +48,11 @@ export async function checkForUpdate(): Promise<UpdateResult> {
   // Without an active version this is still the first install, not an update.
   const updating = registration.active !== null
   if (!registration.installing && !registration.waiting) {
+    // Failed checks count too.
+    createStore('app').set(LAST_CHECK_KEY, Date.now())
     let timer = 0
     try {
-      // A weak connection can leave the request hanging for minutes.
+      // A weak connection can leave the request hanging for minutes. If it still succeeds, the update bar appears.
       await Promise.race([
         registration.update(),
         new Promise((_, reject) => (timer = window.setTimeout(() => reject(new Error('timeout')), CHECK_TIMEOUT))),
@@ -63,8 +65,6 @@ export async function checkForUpdate(): Promise<UpdateResult> {
   }
   const downloading = registration.installing
   if (downloading && !(await installed(downloading))) return 'failed'
-  // Only a check that worked counts, so without a connection the next occasion tries again.
-  createStore('app').set(LAST_CHECK_KEY, Date.now())
   return updating && (downloading || registration.waiting) ? 'ready' : 'current'
 }
 
@@ -89,18 +89,15 @@ export function initPwa(): void {
       checkIfDue()
     },
   })
-  let checking = false
   function checkIfDue(): void {
-    if (!registration || checking) return
+    if (!registration) return
     const lastCheck = Number(createStore('app').get<number>(LAST_CHECK_KEY)) || 0
     const pending = update !== null || !!registration.installing || !!registration.waiting
     const visible = document.visibilityState === 'visible'
     if (!shouldCheckForUpdate({ now: Date.now(), lastCheck, visible, online: navigator.onLine, pending })) return
-    checking = true
-    void checkForUpdate().then(() => (checking = false))
+    void checkForUpdate()
   }
   document.addEventListener('visibilitychange', checkIfDue)
-  addEventListener('online', checkIfDue)
 }
 
 /** Called when the install button or update bar may need to appear or disappear. */
