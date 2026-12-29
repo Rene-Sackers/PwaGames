@@ -185,7 +185,7 @@ function mount(host: HTMLElement, context: GameContext) {
       select(cell)
       apply((s) => placeValue(s, cell, digit, { autoRemoveNotes }))
     } else if (result.kind === 'scribble' && scribbleErase) {
-      select(cell)
+      if (!ui.notesMode) select(cell)
       apply((s) => clearCell(s, cell))
     }
   }
