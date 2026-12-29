@@ -15,4 +15,8 @@ describe('update check on resume', () => {
   it.each([{ now: hour - 1 }, { visible: false }, { online: false }, { pending: true }])('skips with %o', (change) => {
     expect(shouldCheckForUpdate({ ...due, ...change })).toBe(false)
   })
+
+  it('checks again after the clock was turned back', () => {
+    expect(shouldCheckForUpdate({ ...due, now: 0, lastCheck: 5 * hour })).toBe(true)
+  })
 })

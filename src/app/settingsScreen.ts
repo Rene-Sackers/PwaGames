@@ -6,7 +6,7 @@ import { games } from '../games/registry'
 import { choose } from './dialog'
 import { button, el, icon, iconButton } from './dom'
 import { BACK_ICON, NEXT_ICON } from './icons'
-import { needsIosInstallHint } from './pwa'
+import { checkForUpdate, needsIosInstallHint, pendingUpdate, subscribePwa } from './pwa'
 import { goBack, navigate } from './router'
 import type { Screen } from './screen'
 import { getThemeChoice, setThemeChoice } from './theme'
@@ -114,6 +114,44 @@ function themePicker(refreshers: Refresh[]): HTMLElement {
   )
 }
 
+const UPDATE_STATUS = {
+  idle: 'The app also checks by itself, at most once an hour.',
+  checking: 'Checking…',
+  ready: 'A new version is ready.',
+  current: 'You have the latest version.',
+  failed: 'Could not check. Try again when you are online.',
+}
+
+function updateSection(): { element: HTMLElement; destroy(): void } {
+  let busy = false
+  const status = el('span', { class: 'row__description', role: 'status' }, UPDATE_STATUS.idle)
+  const check = async () => {
+    if (busy) return
+    busy = true
+    status.textContent = UPDATE_STATUS.checking
+    const result = await checkForUpdate()
+    status.textContent = UPDATE_STATUS[result]
+    busy = false
+  }
+  const row = button('row link', () => void check(),
+    el('span', { class: 'row__text' }, el('span', { class: 'row__label' }, 'Check for updates'), status),
+  )
+  const slot = el('div', {})
+  const refresh = () => {
+    const update = pendingUpdate()
+    slot.replaceChildren(
+      update
+        ? el('div', { class: 'update-bar', role: 'status' }, el('span', {}, 'Update available'), button('btn btn--primary', update, 'Reload'))
+        : el('div', { class: 'group' }, row),
+    )
+  }
+  refresh()
+  return {
+    element: el('section', { class: 'section' }, el('h2', { class: 'section__title' }, 'Updates'), slot),
+    destroy: subscribePwa(refresh),
+  }
+}
+
 export function settingsScreen(root: HTMLElement, game: GameDefinition | null): Screen {
   let alive = true
   const refreshers: Refresh[] = []
@@ -132,6 +170,8 @@ export function settingsScreen(root: HTMLElement, game: GameDefinition | null): 
     else setThemeChoice('auto')
     refreshers.forEach((refresh) => refresh())
   }
+
+  const updates = game || !('serviceWorker' in navigator) ? null : updateSection()
 
   const gameLinks = game
     ? null
@@ -160,6 +200,7 @@ export function settingsScreen(root: HTMLElement, game: GameDefinition | null): 
       ...(game && settings ? game.settings.map((group) => renderGroup(settings, group, refreshers)) : []),
       themePicker(refreshers),
       gameLinks,
+      updates?.element ?? null,
       needsIosInstallHint()
         ? el('p', { class: 'hint' }, 'To install: tap the Share button, then “Add to Home Screen”.')
         : null,
@@ -173,6 +214,7 @@ export function settingsScreen(root: HTMLElement, game: GameDefinition | null): 
   return {
     unmount() {
       alive = false
+      updates?.destroy()
     },
   }
 }
